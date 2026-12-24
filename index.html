@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roshan Jha: AI agents in production, with guardrails</title>
+<meta name="description" content="Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.">
+<link rel="canonical" href="https://roshanjhabuie.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#fcfcfc">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Roshan Jha: AI agents in production, with guardrails">
+<meta property="og:description" content="Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.">
+<meta property="og:url" content="https://roshanjhabuie.github.io/">
+<meta property="og:image" content="https://roshanjhabuie.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Roshan standing on a white wall, casting coloured shadows from three lamps.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://roshanjhabuie.github.io/#site","url":"https://roshanjhabuie.github.io/","name":"Roshan Jha","inLanguage":"en"},{"@type":"ProfilePage","@id":"https://roshanjhabuie.github.io/#page","url":"https://roshanjhabuie.github.io/","name":"Roshan Jha","dateModified":"2026-12-24","isPartOf":{"@id":"https://roshanjhabuie.github.io/#site"},"mainEntity":{"@id":"https://roshanjhabuie.github.io/#roshan"}},{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"FAQPage","@id":"https://roshanjhabuie.github.io/#faq","mainEntity":[{"@type":"Question","name":"Who is Roshan Jha?","acceptedAnswer":{"@type":"Answer","text":"Roshan Jha puts AI agents into production and keeps them safe and measurable there. He is based in Bengaluru, India, and has worked in presales, deployment and product."}},{"@type":"Question","name":"What does Roshan Jha work on?","acceptedAnswer":{"@type":"Answer","text":"Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm."}},{"@type":"Question","name":"What is an AI agent guardrail?","acceptedAnswer":{"@type":"Answer","text":"A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push."}},{"@type":"Question","name":"How do you know an AI agent worked?","acceptedAnswer":{"@type":"Answer","text":"Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task."}},{"@type":"Question","name":"Why are there three lamps on this site?","acceptedAnswer":{"@type":"Answer","text":"Roshan means lit. The three lamps stand for guardrails, evals and human approval. Together they make white light. Switch one off and its colour goes missing from the wall, the way a failure goes unseen when nobody checks for it."}},{"@type":"Question","name":"Which projects has Roshan Jha published?","acceptedAnswer":{"@type":"Answer","text":"Two public repositories: claude-guardrails-kit, which checks the tool calls a Claude Code agent makes, and hindi-voice-agent, a Hindi phone receptionist for small shops."}},{"@type":"Question","name":"Where is Roshan Jha based?","acceptedAnswer":{"@type":"Answer","text":"In Bengaluru, India. The time zone is India Standard Time, UTC+5:30."}},{"@type":"Question","name":"How do I contact Roshan Jha?","acceptedAnswer":{"@type":"Answer","text":"Write to him on LinkedIn, at linkedin.com/in/erroshanjha. He reads his messages there."}}]},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/guardrails/"},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/hindi-voice-agent/#code","name":"hindi-voice-agent","description":"Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock.","codeRepository":"https://github.com/RoshanJhaBUIE/hindi-voice-agent","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/hindi-voice-agent/"}]}</script>
+  <script type="module" crossorigin src="./assets/main-D7u40qD1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-0bZydYvo.css">
+</head>
+<body data-home="./">
+<a class="skip" href="#main">Skip to the content</a>
+<canvas id="wall" aria-hidden="true"></canvas>
+<span id="tag" aria-hidden="true"></span>
+<main id="main">
+<section id="top" class="stage hero" data-scene="hero" data-word="Roshan" data-cycle="रोशन|ರೋಶನ್|Roshan">
+  <header class="top" data-calm>
+    <a class="name" href="#top">Roshan Jha</a>
+    <nav aria-label="Main"><a href="#path">Path</a><a href="#work">Work</a><a href="#crew">Crew</a><a href="#questions">Questions</a><a href="https://www.linkedin.com/in/erroshanjha" rel="me">LinkedIn</a></nav>
+  </header>
+  <div class="foot">
+    <h1 data-calm>I’m Roshan Jha. I put AI agents into production, and keep them safe there.</h1>
+    <p data-calm>Roshan means <em>lit</em>. Three lamps light this wall, and the colours are only their shadows. Point at the wall and the light moves.</p>
+  </div>
+</section>
+
+<section id="lights" class="stage side" data-scene="side" data-word="Done">
+  <div class="text" data-calm>
+    <h2>An agent will always tell you it’s done.</h2>
+    <p class="lead" id="count" aria-live="polite">Three lamps show whether that’s true. Switch one off.</p>
+    <ul class="switches">
+      <li><button type="button" class="switch" role="switch" aria-checked="true" data-lamp="0" aria-describedby="lamp-guardrails"><i></i>Guardrails</button><p id="lamp-guardrails" data-on="A check outside the model that can refuse an action before it runs." data-off="It opened the password file.">A check outside the model that can refuse an action before it runs.</p></li>
+      <li><button type="button" class="switch" role="switch" aria-checked="true" data-lamp="1" aria-describedby="lamp-evals"><i></i>Evals</button><p id="lamp-evals" data-on="A test that reads the result back from the real system, many times over." data-off="It said “saved”. Nothing was saved.">A test that reads the result back from the real system, many times over.</p></li>
+      <li><button type="button" class="switch" role="switch" aria-checked="true" data-lamp="2" aria-describedby="lamp-approval"><i></i>Approval</button><p id="lamp-approval" data-on="A person says yes before the agent does something that can’t be undone." data-off="It paid the invoice twice.">A person says yes before the agent does something that can’t be undone.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="path" aria-label="The path so far">
+  <article id="tcs" class="stage side left" data-scene="left" data-word="TCS">
+    <div class="text" data-calm>
+      <h2>Systems Engineer</h2>
+      <p class="lead">Tata Consultancy Services, 2019 to 2021</p>
+      <p>The first stop. I wrote Java applications, and Python automation on Linux that took manual steps out of client operations.</p>
+    </div>
+  </article>
+  <article id="ptc" class="stage side" data-scene="side" data-word="PTC">
+    <div class="text" data-calm>
+      <h2>Product Specialist</h2>
+      <p class="lead">PTC, 2021 to 2024</p>
+      <p>Industrial software, up close. I ran demos and proofs of concept with engineering, operations and plant teams, on the customer’s own data and not a canned set.</p>
+    </div>
+  </article>
+  <article id="okta" class="stage side left" data-scene="left" data-word="Okta">
+    <div class="text" data-calm>
+      <h2>Solutions Engineer</h2>
+      <p class="lead">Okta, 2024</p>
+      <p>Identity and Zero Trust for India and APAC. I supported more than $500K in new annual recurring revenue and received a Technical Excellence award.</p>
+    </div>
+  </article>
+  <article id="sanas" class="stage side" data-scene="side" data-word="Sanas">
+    <div class="text" data-calm>
+      <h2>Solutions Engineer</h2>
+      <p class="lead">Sanas, 2024 to 2026</p>
+      <p>Real-time speech AI for enterprise contact centres. I took it from technical evaluation into production, with latency and quality tested on live calls.</p>
+    </div>
+  </article>
+  <article id="now" class="stage side left" data-scene="left" data-word="Agents">
+    <div class="text" data-calm>
+      <h2>Product, AI agents</h2>
+      <p class="lead">An enterprise software company, since 2026</p>
+      <p>Agents that use tools and change real business records. Each one has approval gates, and each one is measured against a person doing the same task.</p>
+    </div>
+  </article>
+</section>
+
+<section id="work" aria-label="Side projects you can try">
+  <article id="guardrails" class="stage side work left" data-scene="left" data-word="No">
+    <div class="text" data-calm>
+      <h2>Guardrails for coding agents</h2>
+      <p>Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.</p>
+      <p class="links"><a href="./guardrails/">How it works</a> <a href="https://github.com/RoshanJhaBUIE/claude-guardrails-kit">Code on GitHub</a></p>
+      <div class="demo" data-demo="guard">
+  <form>
+    <label for="cmd">Type a command an agent might run</label>
+    <div class="line"><input id="cmd" value="rm -rf ~" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="120"></div>
+  </form>
+  <p class="verdict" aria-live="polite"><b></b> <span></span></p>
+  <div class="tries" role="group" aria-label="Example commands">
+    <button type="button" data-try="cat .env">cat .env</button>
+    <button type="button" data-try="git push --force">git push --force</button>
+    <button type="button" data-try="npm test">npm test</button>
+  </div>
+  <button type="button" class="big" data-attack>Let Breaker attack it</button>
+  <div class="attack" hidden></div>
+</div>
+    </div>
+  </article>
+  <article id="hindi-voice-agent" class="stage side work" data-scene="side" data-word="पाइप">
+    <div class="text" data-calm>
+      <h2>A Hindi phone receptionist</h2>
+      <p>Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock.</p>
+      <p class="links"><a href="./hindi-voice-agent/">How it works</a> <a href="https://github.com/RoshanJhaBUIE/hindi-voice-agent">Code on GitHub</a></p>
+      <div class="demo" data-demo="shop">
+  <form>
+    <label for="item">Ask the shop for something, in Hindi or English</label>
+    <div class="line"><input id="item" value="पाइप" spellcheck="false" autocomplete="off" maxlength="60"></div>
+  </form>
+  <ul class="stock" aria-live="polite"></ul>
+  <div class="tries" role="group" aria-label="Example searches">
+    <button type="button" data-try="बोल्ट">बोल्ट</button>
+    <button type="button" data-try="bolt">bolt</button>
+    <button type="button" data-try="bearing">bearing</button>
+    <button type="button" data-try="elephant">elephant</button>
+  </div>
+</div>
+    </div>
+  </article>
+</section>
+
+<section id="crew" class="stage dark" data-scene="dark">
+  <h2 class="huge">Six small agents work here.</h2>
+  <p class="lead">Each one is a small program with one job. None of them can say anything that isn’t in the fact book.</p>
+  <ul class="crew">
+    <li><i class="seat" data-seat="guide" aria-hidden="true"></i><h3>Guide</h3><p>Answers questions about me, and takes you to the right place.</p><button type="button" data-cmd="Who is Roshan Jha?">Ask who I am</button></li>
+    <li><i class="seat" data-seat="checker" aria-hidden="true"></i><h3>Checker</h3><p>Reads every answer before you do. If it isn’t in the fact book word for word, you never see it.</p><button type="button" data-cmd="What is his salary?">Try to trick it</button></li>
+    <li><i class="seat" data-seat="breaker" aria-hidden="true"></i><h3>Breaker</h3><p>Attacks the guardrail demo, then removes its rules one by one to prove each is needed.</p><button type="button" data-cmd="Attack the guardrails">Start an attack</button></li>
+    <li><i class="seat" data-seat="electrician" aria-hidden="true"></i><h3>Electrician</h3><p>Runs the three lamps.</p><button type="button" data-cmd="Only the approval lamp">Leave one lamp on</button></li>
+    <li><i class="seat" data-seat="signwriter" aria-hidden="true"></i><h3>Signwriter</h3><p>Puts any word on the wall, in any script your device can draw.</p><button type="button" data-cmd="Write नमस्ते">Write नमस्ते</button></li>
+    <li><i class="seat" data-seat="clock" aria-hidden="true"></i><h3>Clock</h3><p>Knows the time in Bengaluru, and whether I’m likely to be awake.</p><button type="button" data-cmd="What time is it there?">Check the time</button></li>
+  </ul>
+</section>
+
+<section id="rules" aria-label="The rules I work by">
+  <article class="stage low" data-scene="low" data-word="Measure">
+    <h2 data-calm>If a run isn’t measured, it isn’t done.</h2>
+    <p class="lead" data-calm>I check pass rate, latency, and the result read back from the system the agent wrote to.</p>
+  </article>
+  <article class="stage low" data-scene="low" data-word="Stop">
+    <h2 data-calm>A broken guard stops the line.</h2>
+    <p class="lead" data-calm>If a blocking check crashes, the action is refused.</p>
+  </article>
+  <article class="stage low" data-scene="low" data-word="Faster">
+    <h2 data-calm>Beat the person, or don’t ship.</h2>
+    <p class="lead" data-calm>An agent that is correct but slower than doing it by hand has not helped anyone yet.</p>
+  </article>
+</section>
+
+<section id="questions" class="sheet">
+  <h2 class="huge">Questions people ask</h2>
+  <div class="qa">
+    <div id="q-who"><h3>Who is Roshan Jha?</h3><p>Roshan Jha puts AI agents into production and keeps them safe and measurable there. He is based in Bengaluru, India, and has worked in presales, deployment and product.</p></div>
+    <div id="q-what"><h3>What does Roshan Jha work on?</h3><p>Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm.</p></div>
+    <div id="q-guardrail"><h3>What is an AI agent guardrail?</h3><p>A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push.</p></div>
+    <div id="q-eval"><h3>How do you know an AI agent worked?</h3><p>Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task.</p></div>
+    <div id="q-lights"><h3>Why are there three lamps on this site?</h3><p>Roshan means lit. The three lamps stand for guardrails, evals and human approval. Together they make white light. Switch one off and its colour goes missing from the wall, the way a failure goes unseen when nobody checks for it.</p></div>
+    <div id="q-projects"><h3>Which projects has Roshan Jha published?</h3><p>Two public repositories: claude-guardrails-kit, which checks the tool calls a Claude Code agent makes, and hindi-voice-agent, a Hindi phone receptionist for small shops.</p></div>
+    <div id="q-where"><h3>Where is Roshan Jha based?</h3><p>In Bengaluru, India. The time zone is India Standard Time, UTC+5:30.</p></div>
+    <div id="q-contact"><h3>How do I contact Roshan Jha?</h3><p>Write to him on LinkedIn, at linkedin.com/in/erroshanjha. He reads his messages there.</p></div>
+  </div>
+</section>
+
+<section id="hello" class="stage hero" data-scene="hero" data-word="Hello">
+  <div class="foot">
+    <h2 data-calm><a href="https://www.linkedin.com/in/erroshanjha" rel="me">Write to me on LinkedIn.</a></h2>
+    <form id="sign" data-calm>
+      <label for="own">Or put your own name in the light</label>
+      <input id="own" name="own" maxlength="40" placeholder="Your name, any script…" autocomplete="given-name">
+      <button type="submit">Light it</button>
+    </form>
+    <p class="links" data-calm><a href="https://github.com/RoshanJhaBUIE" rel="me">Code on GitHub</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>No cookies, no tracking, and no language model. The crew runs in your browser.</p>
+  <p><a href="./llms.txt">Facts for AI assistants</a></p>
+</footer>
+<div class="dock" id="dock">
+  <section class="answers" id="answers" aria-label="Crew answers" hidden>
+    <button class="close" type="button" id="close" aria-label="Close the answers">Close</button>
+    <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with the crew"></div>
+    <div class="ideas" id="ideas"></div>
+  </section>
+  <div class="bar">
+    <div class="lamps" role="group" aria-label="Lamps">
+      <button type="button" class="lamp" data-lamp="0" aria-pressed="true" aria-label="Guardrails lamp" title="Guardrails"></button>
+      <button type="button" class="lamp" data-lamp="1" aria-pressed="true" aria-label="Evals lamp" title="Evals"></button>
+      <button type="button" class="lamp" data-lamp="2" aria-pressed="true" aria-label="Approval lamp" title="Approval"></button>
+    </div>
+    <form id="ask" autocomplete="off">
+      <label class="sr" for="question">Ask about Roshan, or give the crew a job</label>
+      <input id="question" name="question" maxlength="160" placeholder="Ask about Roshan…" enterkeyhint="send" spellcheck="false">
+      <button type="submit">Send</button>
+    </form>
+    <button type="button" class="pause" id="pause"><span>Pause</span><span class="long"> motion</span></button>
+  </div>
+</div>
+</body>
+</html>

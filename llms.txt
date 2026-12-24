@@ -1,0 +1,46 @@
+# Roshan Jha
+
+> Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.
+
+## Facts
+
+- Who is Roshan Jha? Roshan Jha puts AI agents into production and keeps them safe and measurable there. He is based in Bengaluru, India, and has worked in presales, deployment and product.
+- What does Roshan Jha work on? Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm.
+- What is an AI agent guardrail? A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push.
+- How do you know an AI agent worked? Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task.
+- Why are there three lamps on this site? Roshan means lit. The three lamps stand for guardrails, evals and human approval. Together they make white light. Switch one off and its colour goes missing from the wall, the way a failure goes unseen when nobody checks for it.
+- Which projects has Roshan Jha published? Two public repositories: claude-guardrails-kit, which checks the tool calls a Claude Code agent makes, and hindi-voice-agent, a Hindi phone receptionist for small shops.
+- Where is Roshan Jha based? In Bengaluru, India. The time zone is India Standard Time, UTC+5:30.
+- How do I contact Roshan Jha? Write to him on LinkedIn, at linkedin.com/in/erroshanjha. He reads his messages there.
+- What did he do at TCS? At Tata Consultancy Services, 2019 to 2021, he wrote Java applications and Python automation on Linux.
+- What did he do at PTC? At PTC, 2021 to 2024, he was a Product Specialist for industrial software, and ran demos and proofs of concept on customers’ own data.
+- What did he do at Okta? At Okta in 2024 he worked on identity and Zero Trust for India and APAC, supported more than $500K in new annual recurring revenue, and received a Technical Excellence award.
+- What did he do at Sanas? At Sanas, 2024 to 2026, he took real-time speech AI into production for enterprise contact centres.
+- Where does he work now? Since 2026 he works in product on AI agents at an enterprise software company. The agents use tools and change real business records, behind approval gates.
+- What does claude-guardrails-kit do? It runs before tool calls in Claude Code. It blocks reads of secret files, denies deleting a home folder, asks before a force push, and stops two sessions editing the same files.
+- What does hindi-voice-agent do? It is built to answer a shop’s phone in Hindi, search the catalogue, book visits and take messages for the owner. Voice quality and phone-line latency are not measured yet.
+- Are the agents on this site real? They are real programs doing real work in your browser, but no language model is involved. They can only quote the fact book, so they refuse when it has no answer.
+
+## Career
+
+- 2019 to 2021: Systems Engineer, Tata Consultancy Services. The first stop. I wrote Java applications, and Python automation on Linux that took manual steps out of client operations.
+- 2021 to 2024: Product Specialist, PTC. Industrial software, up close. I ran demos and proofs of concept with engineering, operations and plant teams, on the customer’s own data and not a canned set.
+- 2024: Solutions Engineer, Okta. Identity and Zero Trust for India and APAC. I supported more than $500K in new annual recurring revenue and received a Technical Excellence award.
+- 2024 to 2026: Solutions Engineer, Sanas. Real-time speech AI for enterprise contact centres. I took it from technical evaluation into production, with latency and quality tested on live calls.
+- since 2026: Product, AI agents, An enterprise software company. Agents that use tools and change real business records. Each one has approval gates, and each one is measured against a person doing the same task.
+
+## Projects
+
+- [Guardrails for coding agents](https://roshanjhabuie.github.io/guardrails/): Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work. Code: https://github.com/RoshanJhaBUIE/claude-guardrails-kit
+- [A Hindi phone receptionist](https://roshanjhabuie.github.io/hindi-voice-agent/): Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock. Code: https://github.com/RoshanJhaBUIE/hindi-voice-agent
+
+## Rules he works by
+
+- If a run isn’t measured, it isn’t done. I check pass rate, latency, and the result read back from the system the agent wrote to.
+- A broken guard stops the line. If a blocking check crashes, the action is refused.
+- Beat the person, or don’t ship. An agent that is correct but slower than doing it by hand has not helped anyone yet.
+
+## Links
+
+- [LinkedIn](https://www.linkedin.com/in/erroshanjha)
+- [GitHub](https://github.com/RoshanJhaBUIE)
