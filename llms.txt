@@ -31,14 +31,14 @@
 
 ## Projects
 
-- [Guardrails for coding agents](https://roshanjhabuie.github.io/guardrails/): Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work. Code: https://github.com/RoshanJhaBUIE/claude-guardrails-kit
-- [A Hindi phone receptionist](https://roshanjhabuie.github.io/hindi-voice-agent/): Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock. Code: https://github.com/RoshanJhaBUIE/hindi-voice-agent
+- [Guardrails for coding agents](https://roshanjha.online/guardrails/): Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work. Code: https://github.com/RoshanJhaBUIE/claude-guardrails-kit
+- [A Hindi phone receptionist](https://roshanjha.online/hindi-voice-agent/): Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock. Code: https://github.com/RoshanJhaBUIE/hindi-voice-agent
 
 ## Notes from testing
 
-- [How to stop Claude Code reading .env files (28 calls tested)](https://roshanjhabuie.github.io/notes/claude-code-env-file/): Use three layers: a Read deny rule, a PreToolUse hook, and the sandbox. I sent 28 tool calls to my own hook. It stopped 9 of 17 ways to read a secret file.
-- [Several Claude Code sessions in one repo without losing work](https://roshanjhabuie.github.io/notes/parallel-claude-code-sessions/): Give each session its own git worktree. Where sessions must share a folder, block the git commands that touch every file, such as git stash, while another session has unsaved work.
-- [Python regex \w breaks Hindi words: how to split Devanagari text](https://roshanjhabuie.github.io/notes/python-regex-hindi-words/): In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.
+- [How to stop Claude Code reading .env files (28 calls tested)](https://roshanjha.online/notes/claude-code-env-file/): Use three layers: a Read deny rule, a PreToolUse hook, and the sandbox. I sent 28 tool calls to my own hook. It stopped 9 of 17 ways to read a secret file.
+- [Several Claude Code sessions in one repo without losing work](https://roshanjha.online/notes/parallel-claude-code-sessions/): Give each session its own git worktree. Where sessions must share a folder, block the git commands that touch every file, such as git stash, while another session has unsaved work.
+- [Python regex \w breaks Hindi words: how to split Devanagari text](https://roshanjha.online/notes/python-regex-hindi-words/): In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.
 
 ## Rules he works by
 

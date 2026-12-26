@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://roshanjhabuie.github.io/sitemap.xml
+Sitemap: https://roshanjha.online/sitemap.xml
