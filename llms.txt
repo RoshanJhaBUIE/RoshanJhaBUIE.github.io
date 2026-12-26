@@ -4,7 +4,7 @@
 
 ## Facts
 
-- Who is Roshan Jha? Roshan Jha puts AI agents into production and keeps them safe and measurable there. He is based in Bengaluru, India, and has worked in presales, deployment and product.
+- Who is Roshan Jha? Roshan Jha works in product on AI agents, in Bengaluru, India. He puts agents into production and keeps them safe and measurable there. Before that he was a Solutions Engineer at Sanas and at Okta, a Product Specialist at PTC, and a Systems Engineer at Tata Consultancy Services.
 - What does Roshan Jha work on? Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm.
 - What is an AI agent guardrail? A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push.
 - How do you know an AI agent worked? Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task.

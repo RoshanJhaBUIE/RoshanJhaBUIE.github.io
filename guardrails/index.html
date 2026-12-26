@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guardrails for coding agents, by Roshan Jha</title>
+<title>Claude Code guardrails: hooks that refuse, by Roshan Jha</title>
 <meta name="description" content="Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.">
 <link rel="canonical" href="https://roshanjhabuie.github.io/guardrails/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#fcfcfc">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Guardrails for coding agents, by Roshan Jha">
+<meta property="og:site_name" content="Roshan Jha">
+<meta property="og:title" content="Claude Code guardrails: hooks that refuse, by Roshan Jha">
 <meta property="og:description" content="Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.">
 <meta property="og:url" content="https://roshanjhabuie.github.io/guardrails/">
 <meta property="og:image" content="https://roshanjhabuie.github.io/og.jpg">
@@ -18,8 +19,8 @@
 <meta property="og:image:alt" content="The name Roshan standing on a white wall, casting coloured shadows from three lamps.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/guardrails/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roshan Jha","item":"https://roshanjhabuie.github.io/"},{"@type":"ListItem","position":2,"name":"Guardrails for coding agents","item":"https://roshanjhabuie.github.io/guardrails/"}]}]}</script>
-  <script type="module" crossorigin src="../assets/main-DVc7X6C2.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","alternateName":"RoshanJhaBUIE","jobTitle":"Product, AI agents","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/guardrails/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roshan Jha","item":"https://roshanjhabuie.github.io/"},{"@type":"ListItem","position":2,"name":"Guardrails for coding agents","item":"https://roshanjhabuie.github.io/guardrails/"}]}]}</script>
+  <script type="module" crossorigin src="../assets/main-BTtlt6S8.js"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-BWyAwvIa.css">
 </head>
 <body data-home="../">
@@ -37,6 +38,7 @@
     <h2>The strictest answer wins</h2><p>Several guards can judge one command. Deny beats ask, and ask beats allow. If a blocking check crashes, the command is refused.</p>
     <h2>Parallel sessions can’t collide</h2><p>When many agent sessions share one computer, the kit stops two of them editing the same files, and stops one wiping another’s uncommitted work.</p>
     <h2>The test has to notice</h2><p>A safety test that never fails proves nothing. So Breaker removes each guard in turn, and checks that an attack gets through. The demo is a browser copy of a few of the kit’s rules, not the kit itself.</p>
+    <h2>It is a guardrail, not a sandbox</h2><p>The checks read the text of a command. A script that opens the file by itself gets past them. They stop honest mistakes by an agent, so keep real secrets out of its reach as well.</p>
     <p class="points soft">One process runs every guard · Rules live in a JSON policy · Standard library only, with tests · MIT licence</p>
   </div><div class="demo" data-demo="guard">
   <form>
