@@ -7,7 +7,8 @@
 <meta name="description" content="Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.">
 <link rel="canonical" href="https://roshanjha.online/guardrails/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#fcfcfc">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#252525" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Roshan Jha">
 <meta property="og:title" content="Claude Code guardrails: hooks that refuse, by Roshan Jha">
@@ -16,20 +17,19 @@
 <meta property="og:image" content="https://roshanjha.online/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Roshan standing on a white wall, casting coloured shadows from three lamps.">
+<meta property="og:image:alt" content="The name Roshan raised on a white plaster wall, lit from the side.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://roshanjha.online/#roshan","name":"Roshan Jha","alternateName":"RoshanJhaBUIE","jobTitle":"Product, AI agents","url":"https://roshanjha.online/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"SoftwareSourceCode","@id":"https://roshanjha.online/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjha.online/#roshan"},"url":"https://roshanjha.online/guardrails/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roshan Jha","item":"https://roshanjha.online/"},{"@type":"ListItem","position":2,"name":"Guardrails for coding agents","item":"https://roshanjha.online/guardrails/"}]}]}</script>
-  <script type="module" crossorigin src="../assets/main-DinNGWrf.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-Co3Ydb7h.css">
+  <script type="module" crossorigin src="../assets/main-B-UpV2gM.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-D2YtRI_N.css">
 </head>
-<body data-home="../">
+<body>
 <a class="skip" href="#main">Skip to the content</a>
 <canvas id="wall" aria-hidden="true"></canvas>
-<span id="tag" aria-hidden="true"></span>
 <main>
-<section id="top" class="stage hero" data-scene="hero" data-word="No.">
-  <header class="top"><a class="name" href="../" data-calm>Roshan Jha</a><nav data-calm aria-label="Main"><a href="../#work">All work</a><a href="https://github.com/RoshanJhaBUIE/claude-guardrails-kit">Code on GitHub</a></nav></header>
+<section id="top" class="stage hero" data-scene="hero" data-word="No">
+  <header class="top" data-calm><a class="name" href="../">Roshan Jha</a><nav aria-label="Main"><a href="../#work">All work</a><a href="https://github.com/RoshanJhaBUIE/claude-guardrails-kit">Code on GitHub</a></nav></header>
   <div class="foot" id="main" tabindex="-1"><h1 data-calm>Guardrails for coding agents</h1><p data-calm>A prompt asks an agent to behave. A guardrail sits outside the model, and refuses.</p></div>
 </section>
 <section class="sheet">
@@ -37,7 +37,7 @@
     <h2>It runs before the action</h2><p>Claude Code calls the kit before each tool call. The kit reads the command and answers allow, ask or deny. The model can’t talk its way past it, because the model never decides.</p>
     <h2>The strictest answer wins</h2><p>Several guards can judge one command. Deny beats ask, and ask beats allow. If a blocking check crashes, the command is refused.</p>
     <h2>Parallel sessions can’t collide</h2><p>When many agent sessions share one computer, the kit stops two of them editing the same files, and stops one wiping another’s uncommitted work.</p>
-    <h2>The test has to notice</h2><p>A safety test that never fails proves nothing. So Breaker removes each guard in turn, and checks that an attack gets through. The demo is a browser copy of a few of the kit’s rules, not the kit itself.</p>
+    <h2>The test has to notice</h2><p>A safety test that never fails proves nothing. So the demo removes each guard in turn, and checks that an attack gets through. The demo is a browser copy of a few of the kit’s rules, not the kit itself.</p>
     <h2>It is a guardrail, not a sandbox</h2><p>The checks read the text of a command. A script that opens the file by itself gets past them. They stop honest mistakes by an agent, so keep real secrets out of its reach as well.</p>
     <p class="points soft">One process runs every guard · Rules live in a JSON policy · Standard library only, with tests · MIT licence</p>
   </div><div class="demo" data-demo="guard">
@@ -51,8 +51,9 @@
     <button type="button" data-try="git push --force">git push --force</button>
     <button type="button" data-try="npm test">npm test</button>
   </div>
-  <button type="button" class="primary" data-attack>Let Breaker attack it</button>
+  <button type="button" class="plain" data-attack>Run 15 attacks on it</button>
   <p role="status"></p>
+  <p class="soft small">This is a browser copy of a few of the rules. The real one stopped <a href="../notes/claude-code-env-file/">9 of 17 ways to read a secret file</a>.</p>
   <div class="attack" hidden></div>
 </div></div>
   <div class="rows">
@@ -63,29 +64,8 @@
 </section>
 </main>
 <footer>
-  <p>No cookies, no tracking, and no language model. The crew runs in your browser.</p>
+  <p>No cookies and no tracking.</p>
   <p><a href="../llms.txt">Facts for AI assistants</a></p>
 </footer>
-<div class="dock" id="dock">
-  <section class="answers" id="answers" aria-label="Ask about Roshan" hidden>
-    <button class="plain" type="button" id="close">Close</button>
-    <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with the crew"></div>
-    <div class="ideas" id="ideas"></div>
-    <form id="ask" autocomplete="off">
-      <label class="sr" for="question">Ask about Roshan, or give the crew a job</label>
-      <input id="question" name="question" maxlength="160" placeholder="Ask about Roshan…" enterkeyhint="send" spellcheck="false">
-      <button type="submit">Send</button>
-    </form>
-  </section>
-  <div class="bar">
-    <div class="lamps" role="group" aria-label="Lamps">
-      <button type="button" class="lamp" data-lamp="0" aria-pressed="true" aria-label="Guardrails lamp" title="Guardrails"></button>
-      <button type="button" class="lamp" data-lamp="1" aria-pressed="true" aria-label="Evals lamp" title="Evals"></button>
-      <button type="button" class="lamp" data-lamp="2" aria-pressed="true" aria-label="Approval lamp" title="Approval"></button>
-    </div>
-    <button type="button" class="plain" id="open" aria-expanded="false" aria-controls="answers">Ask</button>
-    <button type="button" class="plain" id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z"/><path class="play" d="M4.5 2.2v11.6L13.2 8z"/></svg></button>
-  </div>
-</div>
 </body>
 </html>

@@ -5,10 +5,10 @@
 ## Facts
 
 - Who is Roshan Jha? Roshan Jha works in product on AI agents, in Bengaluru, India. He puts agents into production and keeps them safe and measurable there. Before that he was a Solutions Engineer at Sanas and at Okta, a Product Specialist at PTC, and a Systems Engineer at Tata Consultancy Services.
-- What does Roshan Jha work on? Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm.
 - What is an AI agent guardrail? A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push.
 - How do you know an AI agent worked? Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task.
-- Why are there three lamps on this site? Roshan means lit. The three lamps stand for guardrails, evals and human approval. Together they make white light. Switch one off and its colour goes missing from the wall, the way a failure goes unseen when nobody checks for it.
+- Why does the light on this site move? Roshan means lit. From the front, the wall looks fine. From the side, you see what is really on it. An agent’s work is the same: its own message looks fine, so read the result back from the system it wrote to.
+- What does Roshan Jha work on? Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm.
 - Which projects has Roshan Jha published? Two public repositories: claude-guardrails-kit, which checks the tool calls a Claude Code agent makes, and hindi-voice-agent, a Hindi phone receptionist for small shops.
 - Where is Roshan Jha based? In Bengaluru, India. The time zone is India Standard Time, UTC+5:30.
 - How do I contact Roshan Jha? Write to him on LinkedIn, at linkedin.com/in/erroshanjha. He reads his messages there.
@@ -19,7 +19,6 @@
 - Where does he work now? Since 2026 he works in product on AI agents at an enterprise software company. The agents use tools and change real business records, behind approval gates.
 - What does claude-guardrails-kit do? It runs before tool calls in Claude Code. It blocks reads of secret files, denies deleting a home folder, asks before a force push, and stops two sessions editing the same files.
 - What does hindi-voice-agent do? It is built to answer a shop’s phone in Hindi, search the catalogue, book visits and take messages for the owner. Voice quality and phone-line latency are not measured yet.
-- Are the agents on this site real? They are real programs doing real work in your browser, but no language model is involved. They can only quote the fact book, so they refuse when it has no answer.
 
 ## Career
 
