@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python regex \w breaks Hindi words: how to split Devanagari text</title>
+<meta name="description" content="In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.">
+<link rel="canonical" href="https://roshanjhabuie.github.io/notes/python-regex-hindi-words/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#fcfcfc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Roshan Jha">
+<meta property="og:title" content="Python regex \w breaks Hindi words: how to split Devanagari text">
+<meta property="og:description" content="In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.">
+<meta property="og:url" content="https://roshanjhabuie.github.io/notes/python-regex-hindi-words/">
+<meta property="og:image" content="https://roshanjhabuie.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Roshan standing on a white wall, casting coloured shadows from three lamps.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","alternateName":"RoshanJhaBUIE","jobTitle":"Product, AI agents","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"TechArticle","@id":"https://roshanjhabuie.github.io/notes/python-regex-hindi-words/#article","headline":"Python regex \\w breaks Hindi words: how to split Devanagari text","description":"In Python, \\w does not match Hindi vowel signs, so \\w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.","url":"https://roshanjhabuie.github.io/notes/python-regex-hindi-words/","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","image":"https://roshanjhabuie.github.io/og.jpg","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"about":{"@id":"https://roshanjhabuie.github.io/hindi-voice-agent/#code"}},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/hindi-voice-agent/#code","name":"hindi-voice-agent","description":"Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock.","codeRepository":"https://github.com/RoshanJhaBUIE/hindi-voice-agent","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/hindi-voice-agent/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roshan Jha","item":"https://roshanjhabuie.github.io/"},{"@type":"ListItem","position":2,"name":"Python’s \\w cuts Hindi words into pieces","item":"https://roshanjhabuie.github.io/notes/python-regex-hindi-words/"}]}]}</script>
+  <script type="module" crossorigin src="../../assets/main-CSwn8jvV.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/main-Co3Ydb7h.css">
+</head>
+<body data-home="../../">
+<a class="skip" href="#main">Skip to the content</a>
+<canvas id="wall" aria-hidden="true"></canvas>
+<span id="tag" aria-hidden="true"></span>
+<main>
+<section id="top" class="stage hero" data-scene="hero" data-word="शब्द">
+  <header class="top"><a class="name" href="../../" data-calm>Roshan Jha</a><nav data-calm aria-label="Main"><a href="../../#notes">All notes</a><a href="../../hindi-voice-agent/">The project</a></nav></header>
+  <div class="foot" id="main" tabindex="-1"><h1 data-calm>Python’s \w cuts Hindi words into pieces</h1><p data-calm>In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.</p></div>
+</section>
+<article class="sheet note">
+  <p class="soft">By <a href="../../" rel="author">Roshan Jha</a>, <time datetime="2026-12-26">26 December 2026</time></p>
+  <h2>What happens?</h2>
+  <p>I built a demo phone agent that answers in Hindi, with a sample hardware shop. A caller asks for a bolt, बोल्ट, and the agent searches the catalogue. The usual way to split text into words breaks that search:</p>
+  <pre tabindex="0"><code>&gt;&gt;&gt; import re
+&gt;&gt;&gt; re.findall(r'\w+', 'बोल्ट')
+['ब', 'ल', 'ट']</code></pre>
+  <p>One word becomes three letters. In the sample shop’s catalogue, 12 of the 15 Hindi words are cut like this.</p>
+  <table><thead><tr><th scope="col">Word</th><th scope="col">What \w+ gives</th></tr></thead><tbody><tr><td>बोल्ट (bolt)</td><td>ब, ल, ट</td></tr><tr><td>बेयरिंग (bearing)</td><td>ब, यर, ग</td></tr><tr><td>पाइप (pipe)</td><td>प, इप</td></tr><tr><td>नमस्ते (hello)</td><td>नमस, त</td></tr><tr><td>ಬೋಲ್ಟ್ (bolt, Kannada)</td><td>ಬ, ಲ, ಟ</td></tr><tr><td>போல்ட் (bolt, Tamil)</td><td>ப, ல, ட</td></tr></tbody></table>
+  <h2>Why does it happen?</h2>
+  <p>Hindi vowels after a consonant are written as signs, called matras. Unicode files them as marks, not letters. In Python, \w matches letters, digits and the underscore, so every matra ends the word. The sign that joins consonants, the virama, is a mark too.</p>
+  <p>The word boundary \b has the same problem, because it is built on \w. A search for \bपानी\b in “पानी चाहिए” finds nothing.</p>
+  <h2>How do you fix it in Python?</h2>
+  <p>Say what separates words, not what a word is made of. This needs only the standard library:</p>
+  <pre tabindex="0"><code>SPLIT = re.compile(r'[\s,;:!?.()\-/|]+')
+
+def tokenize(text):
+    return [t for t in SPLIT.split(text.lower()) if t]
+
+&gt;&gt;&gt; tokenize('मुझे बोल्ट चाहिए')
+['मुझे', 'बोल्ट', 'चाहिए']</code></pre>
+  <p>Add the danda, ।, to the list if your text has full sentences.</p>
+  <h2>And in JavaScript?</h2>
+  <p>There \w knows only English letters, so it finds nothing at all in बोल्ट. Even \p{L}+ cuts the word, because it leaves out the marks. Ask for both, letters and marks:</p>
+  <pre tabindex="0"><code>'बोल्ट'.match(/[\p{L}\p{M}]+/gu)   // ['बोल्ट']</code></pre>
+  <h2>Does the agent then find the right item?</h2>
+  <p>Yes, with one more step. People mix Hindi and English in one sentence, so each item in the catalogue carries both words: “बोल्ट bolt M8”. Both searches then reach the same bolt. You can try it in the demo on the project page.</p>
+  <p class="links points"><a class="plain" href="https://github.com/RoshanJhaBUIE/hindi-voice-agent">The voice agent on GitHub</a> <a class="plain" href="https://docs.python.org/3/library/re.html">Python: regular expressions</a></p>
+</article>
+</main>
+<footer>
+  <p>No cookies, no tracking, and no language model. The crew runs in your browser.</p>
+  <p><a href="../../llms.txt">Facts for AI assistants</a></p>
+</footer>
+<div class="dock" id="dock">
+  <section class="answers" id="answers" aria-label="Ask about Roshan" hidden>
+    <button class="plain" type="button" id="close">Close</button>
+    <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with the crew"></div>
+    <div class="ideas" id="ideas"></div>
+    <form id="ask" autocomplete="off">
+      <label class="sr" for="question">Ask about Roshan, or give the crew a job</label>
+      <input id="question" name="question" maxlength="160" placeholder="Ask about Roshan…" enterkeyhint="send" spellcheck="false">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <div class="bar">
+    <div class="lamps" role="group" aria-label="Lamps">
+      <button type="button" class="lamp" data-lamp="0" aria-pressed="true" aria-label="Guardrails lamp" title="Guardrails"></button>
+      <button type="button" class="lamp" data-lamp="1" aria-pressed="true" aria-label="Evals lamp" title="Evals"></button>
+      <button type="button" class="lamp" data-lamp="2" aria-pressed="true" aria-label="Approval lamp" title="Approval"></button>
+    </div>
+    <button type="button" class="plain" id="open" aria-expanded="false" aria-controls="answers">Ask</button>
+    <button type="button" class="plain" id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z"/><path class="play" d="M4.5 2.2v11.6L13.2 8z"/></svg></button>
+  </div>
+</div>
+</body>
+</html>

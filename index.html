@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://roshanjhabuie.github.io/#site","url":"https://roshanjhabuie.github.io/","name":"Roshan Jha","inLanguage":"en"},{"@type":"ProfilePage","@id":"https://roshanjhabuie.github.io/#page","url":"https://roshanjhabuie.github.io/","name":"Roshan Jha","dateModified":"2026-12-26","isPartOf":{"@id":"https://roshanjhabuie.github.io/#site"},"mainEntity":{"@id":"https://roshanjhabuie.github.io/#roshan"}},{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","alternateName":"RoshanJhaBUIE","jobTitle":"Product, AI agents","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"FAQPage","@id":"https://roshanjhabuie.github.io/#faq","mainEntity":[{"@type":"Question","name":"Who is Roshan Jha?","acceptedAnswer":{"@type":"Answer","text":"Roshan Jha works in product on AI agents, in Bengaluru, India. He puts agents into production and keeps them safe and measurable there. Before that he was a Solutions Engineer at Sanas and at Okta, a Product Specialist at PTC, and a Systems Engineer at Tata Consultancy Services."}},{"@type":"Question","name":"What does Roshan Jha work on?","acceptedAnswer":{"@type":"Answer","text":"Three things: tool-using agents with approval gates for business processes, evals that measure pass rate, latency and the saved result, and guardrails that let many agent sessions run in parallel without harm."}},{"@type":"Question","name":"What is an AI agent guardrail?","acceptedAnswer":{"@type":"Answer","text":"A guardrail is a check that runs before an agent’s action and can refuse it. It sits outside the model, so persuading the model does not remove the check. Examples are blocking reads of secret files and asking a person before a force push."}},{"@type":"Question","name":"How do you know an AI agent worked?","acceptedAnswer":{"@type":"Answer","text":"Read the result back from the system the agent wrote to. The agent’s own message is not proof. Then measure the pass rate over repeated runs, and the time against a person doing the same task."}},{"@type":"Question","name":"Why are there three lamps on this site?","acceptedAnswer":{"@type":"Answer","text":"Roshan means lit. The three lamps stand for guardrails, evals and human approval. Together they make white light. Switch one off and its colour goes missing from the wall, the way a failure goes unseen when nobody checks for it."}},{"@type":"Question","name":"Which projects has Roshan Jha published?","acceptedAnswer":{"@type":"Answer","text":"Two public repositories: claude-guardrails-kit, which checks the tool calls a Claude Code agent makes, and hindi-voice-agent, a Hindi phone receptionist for small shops."}},{"@type":"Question","name":"Where is Roshan Jha based?","acceptedAnswer":{"@type":"Answer","text":"In Bengaluru, India. The time zone is India Standard Time, UTC+5:30."}},{"@type":"Question","name":"How do I contact Roshan Jha?","acceptedAnswer":{"@type":"Answer","text":"Write to him on LinkedIn, at linkedin.com/in/erroshanjha. He reads his messages there."}}]},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/guardrails/"},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/hindi-voice-agent/#code","name":"hindi-voice-agent","description":"Built to answer for a small shop in Hindi: it looks up the catalogue, books a visit, or takes a message for the owner. Each shop is one folder of settings and stock.","codeRepository":"https://github.com/RoshanJhaBUIE/hindi-voice-agent","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/hindi-voice-agent/"}]}</script>
-  <script type="module" crossorigin src="./assets/main-BTtlt6S8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-BWyAwvIa.css">
+  <script type="module" crossorigin src="./assets/main-CSwn8jvV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Co3Ydb7h.css">
 </head>
 <body data-home="./">
 <a class="skip" href="#main">Skip to the content</a>
@@ -31,7 +31,7 @@
 <section id="top" class="stage hero" data-scene="hero" data-word="Roshan" data-cycle="रोशन|ರೋಶನ್|Roshan">
   <header class="top">
     <a class="name" href="#top" data-calm>Roshan Jha</a>
-    <nav data-calm aria-label="Main"><a href="#work">Work</a><a href="#path">Path</a><a href="#crew">Crew</a><a href="#questions">Questions</a></nav>
+    <nav data-calm aria-label="Main"><a href="#work">Work</a><a href="#notes">Notes</a><a href="#path">Path</a><a href="#crew">Crew</a><a href="#questions">Questions</a></nav>
   </header>
   <div class="foot" id="main" tabindex="-1">
     <h1 data-calm><span class="sr">Roshan Jha. </span>I put AI agents into production, and keep them safe there.</h1>
@@ -97,6 +97,15 @@
       <p class="links"><a class="plain" href="./hindi-voice-agent/">How it works</a> <a class="plain" href="https://github.com/RoshanJhaBUIE/hindi-voice-agent">Code on GitHub</a></p>
     </div>
   </article>
+</section>
+
+<section id="notes" class="sheet">
+  <h2>Notes from testing</h2>
+  <div class="rows">
+    <div><h3><a href="./notes/claude-code-env-file/">How to stop Claude Code reading .env</a></h3><p class="text">Use three layers: a Read deny rule, a PreToolUse hook, and the sandbox. I sent 28 tool calls to my own hook. It stopped 9 of 17 ways to read a secret file.</p></div>
+    <div><h3><a href="./notes/parallel-claude-code-sessions/">Several Claude Code sessions in one repo</a></h3><p class="text">Give each session its own git worktree. Where sessions must share a folder, block the git commands that touch every file, such as git stash, while another session has unsaved work.</p></div>
+    <div><h3><a href="./notes/python-regex-hindi-words/">Python’s \w cuts Hindi words into pieces</a></h3><p class="text">In Python, \w does not match Hindi vowel signs, so \w+ turns बोल्ट into ब, ल and ट. Split on spaces and punctuation instead. The same happens in Kannada and Tamil.</p></div>
+  </div>
 </section>
 
 <section id="path" class="sheet">
