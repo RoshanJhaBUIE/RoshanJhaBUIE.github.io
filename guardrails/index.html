@@ -19,17 +19,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://roshanjhabuie.github.io/#roshan","name":"Roshan Jha","url":"https://roshanjhabuie.github.io/","description":"Roshan Jha puts AI agents into production and keeps them safe there. He works on tool-using agents with approval gates, evals and guardrails, from Bengaluru, India.","sameAs":["https://www.linkedin.com/in/erroshanjha","https://github.com/RoshanJhaBUIE"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["AI agents","AI agent guardrails","AI agent evaluation","Human approval gates","Speech AI","Identity and Zero Trust"]},{"@type":"SoftwareSourceCode","@id":"https://roshanjhabuie.github.io/guardrails/#code","name":"claude-guardrails-kit","description":"Checks the tool calls a Claude Code agent makes, before they run. It stops an agent reading a secret file, deleting a home folder, or wiping another session’s uncommitted work.","codeRepository":"https://github.com/RoshanJhaBUIE/claude-guardrails-kit","programmingLanguage":"Python","author":{"@id":"https://roshanjhabuie.github.io/#roshan"},"url":"https://roshanjhabuie.github.io/guardrails/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Roshan Jha","item":"https://roshanjhabuie.github.io/"},{"@type":"ListItem","position":2,"name":"Guardrails for coding agents","item":"https://roshanjhabuie.github.io/guardrails/"}]}]}</script>
-  <script type="module" crossorigin src="../assets/main-D7u40qD1.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-0bZydYvo.css">
+  <script type="module" crossorigin src="../assets/main-DVc7X6C2.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-BWyAwvIa.css">
 </head>
 <body data-home="../">
 <a class="skip" href="#main">Skip to the content</a>
 <canvas id="wall" aria-hidden="true"></canvas>
 <span id="tag" aria-hidden="true"></span>
-<main id="main">
+<main>
 <section id="top" class="stage hero" data-scene="hero" data-word="No.">
-  <header class="top" data-calm><a class="name" href="../">Roshan Jha</a><nav aria-label="Main"><a href="../#work">All work</a><a href="https://github.com/RoshanJhaBUIE/claude-guardrails-kit">Code on GitHub</a></nav></header>
-  <div class="foot"><h1 data-calm>Guardrails for coding agents</h1><p data-calm>A prompt asks an agent to behave. A guardrail sits outside the model, and refuses.</p></div>
+  <header class="top"><a class="name" href="../" data-calm>Roshan Jha</a><nav data-calm aria-label="Main"><a href="../#work">All work</a><a href="https://github.com/RoshanJhaBUIE/claude-guardrails-kit">Code on GitHub</a></nav></header>
+  <div class="foot" id="main" tabindex="-1"><h1 data-calm>Guardrails for coding agents</h1><p data-calm>A prompt asks an agent to behave. A guardrail sits outside the model, and refuses.</p></div>
 </section>
 <section class="sheet">
   <div class="project"><div class="parts">
@@ -37,11 +37,11 @@
     <h2>The strictest answer wins</h2><p>Several guards can judge one command. Deny beats ask, and ask beats allow. If a blocking check crashes, the command is refused.</p>
     <h2>Parallel sessions can’t collide</h2><p>When many agent sessions share one computer, the kit stops two of them editing the same files, and stops one wiping another’s uncommitted work.</p>
     <h2>The test has to notice</h2><p>A safety test that never fails proves nothing. So Breaker removes each guard in turn, and checks that an attack gets through. The demo is a browser copy of a few of the kit’s rules, not the kit itself.</p>
-    <ul class="points"><li>One process runs every guard</li><li>Rules live in a JSON policy</li><li>Standard library only, with tests</li><li>MIT licence</li></ul>
+    <p class="points soft">One process runs every guard · Rules live in a JSON policy · Standard library only, with tests · MIT licence</p>
   </div><div class="demo" data-demo="guard">
   <form>
     <label for="cmd">Type a command an agent might run</label>
-    <div class="line"><input id="cmd" value="rm -rf ~" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="120"></div>
+    <div class="line"><input id="cmd" name="command" value="rm -rf ~" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="120"></div>
   </form>
   <p class="verdict" aria-live="polite"><b></b> <span></span></p>
   <div class="tries" role="group" aria-label="Example commands">
@@ -49,10 +49,11 @@
     <button type="button" data-try="git push --force">git push --force</button>
     <button type="button" data-try="npm test">npm test</button>
   </div>
-  <button type="button" class="big" data-attack>Let Breaker attack it</button>
+  <button type="button" class="primary" data-attack>Let Breaker attack it</button>
+  <p role="status"></p>
   <div class="attack" hidden></div>
 </div></div>
-  <p class="next"><a class="huge" href="../hindi-voice-agent/">A Hindi phone receptionist</a></p>
+  <p class="next"><span class="soft">Next</span> <a href="../hindi-voice-agent/">A Hindi phone receptionist</a></p>
 </section>
 </main>
 <footer>
@@ -60,10 +61,15 @@
   <p><a href="../llms.txt">Facts for AI assistants</a></p>
 </footer>
 <div class="dock" id="dock">
-  <section class="answers" id="answers" aria-label="Crew answers" hidden>
-    <button class="close" type="button" id="close" aria-label="Close the answers">Close</button>
+  <section class="answers" id="answers" aria-label="Ask about Roshan" hidden>
+    <button class="plain" type="button" id="close">Close</button>
     <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with the crew"></div>
     <div class="ideas" id="ideas"></div>
+    <form id="ask" autocomplete="off">
+      <label class="sr" for="question">Ask about Roshan, or give the crew a job</label>
+      <input id="question" name="question" maxlength="160" placeholder="Ask about Roshan…" enterkeyhint="send" spellcheck="false">
+      <button type="submit">Send</button>
+    </form>
   </section>
   <div class="bar">
     <div class="lamps" role="group" aria-label="Lamps">
@@ -71,12 +77,8 @@
       <button type="button" class="lamp" data-lamp="1" aria-pressed="true" aria-label="Evals lamp" title="Evals"></button>
       <button type="button" class="lamp" data-lamp="2" aria-pressed="true" aria-label="Approval lamp" title="Approval"></button>
     </div>
-    <form id="ask" autocomplete="off">
-      <label class="sr" for="question">Ask about Roshan, or give the crew a job</label>
-      <input id="question" name="question" maxlength="160" placeholder="Ask about Roshan…" enterkeyhint="send" spellcheck="false">
-      <button type="submit">Send</button>
-    </form>
-    <button type="button" class="pause" id="pause"><span>Pause</span><span class="long"> motion</span></button>
+    <button type="button" class="plain" id="open" aria-expanded="false" aria-controls="answers">Ask</button>
+    <button type="button" class="plain" id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z"/><path class="play" d="M4.5 2.2v11.6L13.2 8z"/></svg></button>
   </div>
 </div>
 </body>
